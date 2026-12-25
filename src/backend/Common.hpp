@@ -1,6 +1,7 @@
 #pragma once
 
 #include <cstdint>
+#include <cstdio>
 #include <stdlib.h>
 
 #if defined(_WIN32)
@@ -156,3 +157,18 @@ template<typename A> struct IsSame<A, A> { static constexpr bool Value = true; }
 
 // initialize all engine subsystems
 EXPORT void InitEngine();
+
+// Optional output callback redirection (used when embedding Caissa as a library)
+using CaissaOutputCallback = void(*)(const char* line, void* userData);
+EXPORT void CaissaSetOutputCallback(CaissaOutputCallback cb, void* userData);
+EXPORT int CaissaPrintf(const char* fmt, ...);
+EXPORT void CaissaFlushStdout();
+EXPORT FILE* CaissaFopen(const char* path, const char* mode);
+
+#ifdef CAISSA_AS_LIBRARY
+#define printf(...) CaissaPrintf(__VA_ARGS__)
+#define fflush(stream) ((stream) == stdout ? (CaissaFlushStdout(), 0) : fflush(stream))
+#endif
+
+#define CAISSA_PRINTF(...) CaissaPrintf(__VA_ARGS__)
+#define CAISSA_FLUSH_STDOUT() CaissaFlushStdout()

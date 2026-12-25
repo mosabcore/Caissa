@@ -211,7 +211,7 @@ static String GetDefaultEvalFilePath()
 
 static bool FileExists(const char* path)
 {
-    FILE* f = fopen(path, "rb");
+    FILE* f = CaissaFopen(path, "rb");
     if (f)
     {
         fclose(f);

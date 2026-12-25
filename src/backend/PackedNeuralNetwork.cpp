@@ -756,7 +756,7 @@ PackedNeuralNetwork::PackedNeuralNetwork()
 
 bool PackedNeuralNetwork::SaveToFile(const char* filePath) const
 {
-    FILE* file = fopen(filePath, "wb");
+    FILE* file = CaissaFopen(filePath, "wb");
     if (!file)
     {
         fprintf(stderr, "Failed to save neural network: cannot open file\n");
@@ -776,7 +776,7 @@ bool PackedNeuralNetwork::SaveToFile(const char* filePath) const
 
 bool PackedNeuralNetwork::LoadFromFile(const char* filePath)
 {
-    FILE* file = fopen(filePath, "rb");
+    FILE* file = CaissaFopen(filePath, "rb");
     if (!file)
     {
         fprintf(stderr, "Failed to load neural network: cannot open file\n");

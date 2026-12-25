@@ -1863,6 +1863,7 @@ bool UniversalChessInterface::Command_Playout(const CommandArgs& args)
     return true;
 }
 
+#ifndef CAISSA_AS_LIBRARY
 int main(int argc, const char* argv[])
 {
     printf("%s by %s\n", c_EngineName, c_Author);
@@ -1874,3 +1875,4 @@ int main(int argc, const char* argv[])
 
     return 0;
 }
+#endif // CAISSA_AS_LIBRARY
